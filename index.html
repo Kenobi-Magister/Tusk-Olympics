@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОлимпТест — Олимпийские игры и подготовка к олимпиаде по физкультуре</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand-rings" aria-hidden="true">
+          <svg viewBox="0 0 110 52" width="44" height="21" fill="none" stroke-width="5">
+            <circle cx="20" cy="20" r="14" stroke="#0081C8"/>
+            <circle cx="55" cy="20" r="14" stroke="#1E293B"/>
+            <circle cx="90" cy="20" r="14" stroke="#EE334E"/>
+            <circle cx="37.5" cy="33" r="14" stroke="#FCB131"/>
+            <circle cx="72.5" cy="33" r="14" stroke="#00A651"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ОлимпТест</strong>
+          <small>Физическая культура</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#theory">Теория</a>
+        <a href="#timeline">Хронология</a>
+        <a href="#tests">Тесты</a>
+        <a href="#progress">Мой прогресс</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Учебный портал к олимпиаде по физической культуре
+          </div>
+          <h1>Олимпийское движение и интерактивные тесты</h1>
+          <p class="hero-subtitle">
+            Изучайте историю Античных и современных Олимпийских игр, символику, виды спорта и теорию ЗОЖ — а затем проверьте знания в режиме обучения или экзамена с именным сертификатом.
+          </p>
+          <div class="hero-actions">
+            <a href="#tests" class="btn btn-primary">Пройти тест сейчас</a>
+            <a href="#theory" class="btn btn-secondary">Изучить теорию</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value" id="statThemesCount">5</span>
+              <span class="stat-label">разделов тестирования</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="statQuestionsCount">40</span>
+              <span class="stat-label">проверенных вопросов</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2</span>
+              <span class="stat-label">режима: обучение и экзамен</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="olympic-card">
+            <div class="olympic-card-top">
+              <span class="motto-pill">Citius, Altius, Fortius — Communiter</span>
+            </div>
+            <div class="hero-photo-frame">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Athens_Panathenaic_Stadium.jpg/960px-Athens_Panathenaic_Stadium.jpg"
+                alt="Стадион Панатинаикос в Афинах — место первых современных Олимпийских игр 1896 года"
+                class="hero-photo"
+                loading="eager"
+              >
+              <span class="hero-photo-caption">Стадион Панатинаикос (Афины) — арена I Игр 1896 года</span>
+            </div>
+            <div class="olympic-card-facts">
+              <div>
+                <strong>776 г. до н. э.</strong>
+                <span>Первые игры в Олимпии</span>
+              </div>
+              <div>
+                <strong>1896 г.</strong>
+                <span>Возрождение в Афинах</span>
+              </div>
+              <div>
+                <strong>1924 г.</strong>
+                <span>Первые зимние игры</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел теории -->
+    <section class="section" id="theory">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Теоретический курс</span>
+            <h2>Полная теория к олимпиаде по физкультуре</h2>
+          </div>
+          <div class="theory-search-wrap">
+            <input type="search" id="theorySearch" class="search-input" placeholder="Поиск по теории: экехерия, ЧСС, волейбол..." aria-label="Поиск по теории">
+          </div>
+        </div>
+
+        <div class="theory-tabs" role="tablist" aria-label="Темы теории">
+          <button class="tab-btn active" type="button" data-theory-tab="ancient" role="tab" aria-selected="true">История Олимпиад</button>
+          <button class="tab-btn" type="button" data-theory-tab="modern" role="tab" aria-selected="false">МОК и символика</button>
+          <button class="tab-btn" type="button" data-theory-tab="sports" role="tab" aria-selected="false">Виды спорта</button>
+          <button class="tab-btn" type="button" data-theory-tab="methodology" role="tab" aria-selected="false">Теория и методика ФК</button>
+          <button class="tab-btn" type="button" data-theory-tab="health" role="tab" aria-selected="false">ЗОЖ, пульс и ГТО</button>
+          <button class="tab-btn" type="button" data-theory-tab="glossary" role="tab" aria-selected="false">Словарь терминов</button>
+        </div>
+
+        <div class="theory-panel" id="theoryContent">
+          <!-- Заполняется из app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Хронология -->
+    <section class="section section-alt" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Лента времени</span>
+            <h2>Главные вехи олимпийской истории</h2>
+          </div>
+          <div class="timeline-search-wrap">
+            <input type="search" id="timelineSearch" class="search-input" placeholder="Поиск: год, город или событие..." aria-label="Поиск по хронологии">
+          </div>
+        </div>
+
+        <div class="timeline-grid" id="timelineGrid">
+          <!-- Заполняется из app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивное тестирование -->
+    <section class="section" id="tests">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Проверка знаний</span>
+            <h2>Интерактивные тесты по олимпиаде</h2>
+          </div>
+          <p class="section-desc">
+            Выберите тему и режим. В режиме <strong>«Обучение»</strong> вы сразу видите объяснение ответа, а в режиме <strong>«Экзамен»</strong> получаете оценку, таймер и диплом.
+          </p>
+        </div>
+
+        <!-- Экран выбора теста -->
+        <div id="quizCatalogView">
+          <div class="quiz-controls-bar">
+            <div class="mode-switcher" role="group" aria-label="Режим прохождения">
+              <span class="mode-label">Режим:</span>
+              <button type="button" class="mode-btn active" data-mode="learning">
+                <strong>Обучение</strong>
+                <small>подсказки сразу</small>
+              </button>
+              <button type="button" class="mode-btn" data-mode="exam">
+                <strong>Экзамен</strong>
+                <small>на время и оценку</small>
+              </button>
+            </div>
+
+            <div class="student-quick-info">
+              <div class="student-field student-field-name">
+                <label for="studentNameInput">ФИО (для диплома):</label>
+                <input type="text" id="studentNameInput" class="text-input" placeholder="Иванов Алексей" maxlength="60">
+              </div>
+              <div class="student-field student-field-group">
+                <label for="studentGroupInput">Группа:</label>
+                <input type="text" id="studentGroupInput" class="text-input" placeholder="ИС-21" maxlength="24">
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-cards-grid" id="quizCardsGrid">
+            <!-- Карточки тестов из app.js -->
+          </div>
+        </div>
+
+        <!-- Активный экран прохождения теста -->
+        <div id="quizRunnerView" class="quiz-runner hidden" aria-live="polite">
+          <div class="quiz-runner-header">
+            <div class="quiz-runner-meta">
+              <button type="button" class="btn-link" id="quitQuizBtn">← Выйти к списку тестов</button>
+              <h3 id="activeQuizTitle">Название теста</h3>
+            </div>
+            <div class="quiz-runner-status">
+              <span class="status-pill" id="quizModeBadge">Обучение</span>
+              <span class="status-pill timer-pill" id="quizTimerDisplay">00:00</span>
+              <span class="status-pill" id="quizCounterDisplay">1 / 10</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="quizProgressFill" style="width: 0%"></div>
+          </div>
+
+          <div class="question-card" id="questionCard">
+            <div class="question-type-badge" id="questionTypeBadge">Один вариант ответа</div>
+            <h4 class="question-text" id="questionText">Текст вопроса</h4>
+            <div class="options-list" id="optionsList">
+              <!-- Варианты ответов -->
+            </div>
+
+            <div class="feedback-box hidden" id="learningFeedback">
+              <div class="feedback-title" id="learningFeedbackTitle"></div>
+              <p id="learningFeedbackText"></p>
+            </div>
+
+            <div class="question-actions">
+              <button type="button" class="btn btn-primary" id="submitAnswerBtn">Ответить</button>
+              <button type="button" class="btn btn-primary hidden" id="nextQuestionBtn">Следующий вопрос →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Экран результатов теста -->
+        <div id="quizResultView" class="quiz-result hidden">
+          <div class="result-summary-card">
+            <div class="result-score-ring">
+              <span class="result-percent" id="resultPercent">0%</span>
+              <span class="result-grade" id="resultGrade">Оценка: 5</span>
+            </div>
+            <div class="result-details">
+              <span class="section-tag" id="resultBadge">Тест завершён</span>
+              <h3 id="resultHeadline">Отличный результат!</h3>
+              <p id="resultSummaryText"></p>
+              <div class="result-metrics">
+                <div><strong id="resultCorrectCount">0</strong><span>верно</span></div>
+                <div><strong id="resultTotalCount">0</strong><span>всего вопросов</span></div>
+                <div><strong id="resultTimeSpent">00:00</strong><span>затрачено времени</span></div>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn btn-primary" id="retryQuizBtn">Пройти ещё раз</button>
+                <button type="button" class="btn btn-secondary" id="openCertificateBtn">Открыть диплом / печать</button>
+                <button type="button" class="btn btn-ghost" id="backToCatalogBtn">К другим тестам</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Именной диплом (можно распечатать) -->
+          <div id="certificateWrapper" class="certificate-wrapper hidden">
+            <div class="certificate-toolbar no-print">
+              <p>Диплом сформирован. Вы можете распечатать его или сохранить как PDF через окно печати браузера.</p>
+              <button type="button" class="btn btn-primary" id="printCertificateBtn">Распечатать / Сохранить PDF</button>
+            </div>
+            <div class="certificate" id="certificateCard">
+              <div class="certificate-border">
+                <div class="certificate-rings" aria-hidden="true">
+                  <svg viewBox="0 0 110 52" width="88" height="42" fill="none" stroke-width="5">
+                    <circle cx="20" cy="20" r="14" stroke="#0081C8"/>
+                    <circle cx="55" cy="20" r="14" stroke="#0F172A"/>
+                    <circle cx="90" cy="20" r="14" stroke="#EE334E"/>
+                    <circle cx="37.5" cy="33" r="14" stroke="#FCB131"/>
+                    <circle cx="72.5" cy="33" r="14" stroke="#00A651"/>
+                  </svg>
+                </div>
+                <div class="certificate-kicker">Олимпийский образовательный портал «ОлимпТест»</div>
+                <h2>СЕРТИФИКАТ</h2>
+                <p class="certificate-sub">подтверждает успешное прохождение тестирования</p>
+                <div class="certificate-name" id="certStudentName">Участник олимпиады</div>
+                <p class="certificate-body">
+                  по теме: <strong id="certQuizTitle">История Олимпийских игр</strong><br>
+                  с результатом <strong id="certScoreText">9 из 10 (90%)</strong>, оценка: <strong id="certGradeText">5 (Отлично)</strong>
+                </p>
+                <div class="certificate-footer">
+                  <div>
+                    <span>Группа</span>
+                    <strong id="certGroupText">Не указана</strong>
+                  </div>
+                  <div>
+                    <span>Дата прохождения</span>
+                    <strong id="certDateText">—</strong>
+                  </div>
+                  <div>
+                    <span>Режим</span>
+                    <strong id="certModeText">Экзамен</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Подробный разбор всех вопросов -->
+          <div class="review-section">
+            <h3>Разбор ответов</h3>
+            <div class="review-list" id="resultReviewList">
+              <!-- Заполняется из app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мой прогресс -->
+    <section class="section section-alt" id="progress">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Статистика</span>
+            <h2>Мой прогресс по тестам</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetProgressBtn">Сбросить статистику</button>
+        </div>
+
+        <div class="progress-overview" id="progressOverview">
+          <!-- Заполняется из app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>ОлимпТест</strong> — учебный сайт по физической культуре и олимпийскому движению.
+      </div>
+      <div class="footer-note">
+        Быстрее, выше, сильнее — вместе! · Фото: Wikimedia Commons
+      </div>
+    </div>
+  </footer>
+
+  <script src="theory-data.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
